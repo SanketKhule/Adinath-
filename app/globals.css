@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #f3efe4;
+  --color-paper-deep: #e8e1d1;
+  --color-cream: #fbf8f1;
+  --color-ink: #131510;
+  --color-ink-soft: #4a4f45;
+  --color-forest: #1c4a3a;
+  --color-forest-deep: #153c2e;
+  --color-amber: #edb458;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo,
+    monospace;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-forest);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--color-amber);
+}
+
+/* Editorial grid backdrop */
+.bg-grid {
+  background-image: linear-gradient(
+      to right,
+      rgb(19 21 16 / 0.055) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(19 21 16 / 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-grid-dark {
+  background-image: linear-gradient(
+      to right,
+      rgb(243 239 228 / 0.075) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(243 239 228 / 0.075) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Availability dot */
+.pulse-ring {
+  animation: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Skills ticker */
+.marquee-track {
+  animation: marquee 44s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Mobile navigation panel */
+.nav-panel {
+  animation: nav-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pulse-ring {
+    animation: none;
+    opacity: 0;
+  }
+
+  .nav-panel {
+    animation: none;
+  }
+
+  /* Content must never stay hidden when motion is reduced or JS is slow. */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .marquee {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .marquee-track > [data-marquee-clone] {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
